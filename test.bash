@@ -32,3 +32,12 @@ if [[ $(cat "$temp_dir/err") != "Height must be 0 or greater." ]]; then
 fi
 
 echo "PASS: negative height rejected"
+
+result=$(echo "3 0 4.9" | ./ball-landing)
+
+if [[ "$result" != "3.0" ]]; then
+    echo "FAIL: expected 3.0, got '$result'" >&2
+    exit 1
+fi
+
+echo "PASS: horizontal launch from positive height"
