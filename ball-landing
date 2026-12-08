@@ -1,1 +1,8 @@
 #!/usr/bin/env python3
+import math
+
+vx, vy, height = map(float, input().split())
+g = 9.8
+
+flight_time = (vy + math.sqrt(vy**2 + 2 * g * height)) / g
+print(vx * flight_time)
