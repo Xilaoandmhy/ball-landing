@@ -41,3 +41,24 @@ if [[ "$result" != "3.0" ]]; then
 fi
 
 echo "PASS: horizontal launch from positive height"
+
+status=0
+./ball-landing <<< "3 0 4.9m" > "$temp_dir/out" 2> "$temp_dir/err" || status=$?
+
+if [[ $status -ne 1 ]]; then
+    echo "FAIL: expected exit status 1, got $status" >&2
+    exit 1
+fi
+
+if [[ -s "$temp_dir/out" ]]; then
+    echo "FAIL: invalid height produced output on stdout" >&2
+    exit 1
+fi
+
+if [[ $(cat "$temp_dir/err") != "Expected three numbers: vx vy height." ]]; then
+    echo "FAIL: unexpected error message" >&2
+    cat "$temp_dir/err" >&2
+    exit 1
+fi
+
+echo "PASS: height with unit rejected"

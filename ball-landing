@@ -2,7 +2,12 @@
 import math
 import sys
 
-vx, vy, height = map(float, input().split())
+try:
+    vx, vy, height = map(float, input().split())
+except (ValueError, EOFError):
+    print("Expected three numbers: vx vy height.", file=sys.stderr)
+    sys.exit(1)
+
 if height < 0:
     print("Height must be 0 or greater.", file=sys.stderr)
     sys.exit(1)
