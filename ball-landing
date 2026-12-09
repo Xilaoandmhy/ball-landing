@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 YUCHEN LIU <liuyuchen843@gmail.com>
+# SPDX-License-Identifier: MIT
 import math
 import sys
 

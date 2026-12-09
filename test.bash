@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 YUCHEN LIU <liuyuchen843@gmail.com>
+# SPDX-License-Identifier: MIT
 set -e
 
 result=$(echo "3 9.8 0" | ./ball-landing)
